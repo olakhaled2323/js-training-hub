@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz – JavaScript Training Hub</title>
+    <meta name="description" content="A 15-question JavaScript basics quiz with instant marking and the correct answers explained.">
+    <meta name="author" content="Ola Khaled">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quiz – JavaScript Training Hub">
+    <meta property="og:description" content="A 15-question JavaScript basics quiz with instant marking and the correct answers explained.">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <script src="js/dom.js" defer></script>
+    <script src="js/quiz.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-rail" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="site-header__logo">
+            <img class="site-header__logo-img" src="assets/logo.webp" alt="JavaScript Training Hub" width="90" height="90">
+        </div>
+        <a class="back-link" href="index.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Home
+        </a>
+    </header>
+
+    <main class="page" id="main">
+        <div class="page__container page__container--narrow">
+            <h1 class="page-title">JavaScript Basics Quiz</h1>
+
+            <!-- Text and bar values are filled in by js/quiz.js from the number of questions. -->
+            <div class="progress">
+                <span class="progress__text" id="progress-text"></span>
+                <div class="progress__track" role="progressbar" aria-labelledby="progress-text" aria-valuemin="0" aria-valuenow="0">
+                    <div class="progress__fill"></div>
+                </div>
+            </div>
+
+            <!-- Each fieldset's data-answer holds the value of its correct option. -->
+            <form class="quiz__form" id="quiz-form">
+                <section class="quiz__section" aria-labelledby="section-input">
+                    <h2 class="quiz__section-title" id="section-input">Input Data</h2>
+                    <fieldset class="question" data-answer="b">
+                        <legend class="question__legend">1. Which function is commonly used to read text from the user?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q1" value="a"><span class="question__label">alert()</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q1" value="b"><span class="question__label">prompt()</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q1" value="c"><span class="question__label">console.log()</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="b">
+                        <legend class="question__legend">2. What does the prompt() function return if the user clicks Cancel?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q2" value="a"><span class="question__label">An empty string</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q2" value="b"><span class="question__label">null</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q2" value="c"><span class="question__label">undefined</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="b">
+                        <legend class="question__legend">3. How many parameters does the prompt() function accept?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q3" value="a"><span class="question__label">One (the message)</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q3" value="b"><span class="question__label">Two (message and default value)</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q3" value="c"><span class="question__label">Three (message, default, type)</span></label>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section class="quiz__section" aria-labelledby="section-operators">
+                    <h2 class="quiz__section-title" id="section-operators">Numeric Operators</h2>
+                    <fieldset class="question" data-answer="c">
+                        <legend class="question__legend">4. Which symbol is the remainder operator in JavaScript?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q4" value="a"><span class="question__label">/</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q4" value="b"><span class="question__label">*</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q4" value="c"><span class="question__label">%</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="b">
+                        <legend class="question__legend">5. What is the result of 10 / 3 in JavaScript?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q5" value="a"><span class="question__label">3</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q5" value="b"><span class="question__label">3.333...</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q5" value="c"><span class="question__label">3.33</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="a">
+                        <legend class="question__legend">6. What does the expression 15 % 4 evaluate to?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q6" value="a"><span class="question__label">3</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q6" value="b"><span class="question__label">4</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q6" value="c"><span class="question__label">0</span></label>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section class="quiz__section" aria-labelledby="section-conditions">
+                    <h2 class="quiz__section-title" id="section-conditions">Conditions</h2>
+                    <fieldset class="question" data-answer="a">
+                        <legend class="question__legend">7. Which keyword starts a basic conditional statement?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q7" value="a"><span class="question__label">if</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q7" value="b"><span class="question__label">for</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q7" value="c"><span class="question__label">loop</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="a">
+                        <legend class="question__legend">8. What is the correct syntax for an if-else statement?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q8" value="a"><span class="question__label">if (condition) { } else { }</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q8" value="b"><span class="question__label">if condition { } else { }</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q8" value="c"><span class="question__label">if [condition] { } else { }</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="b">
+                        <legend class="question__legend">9. Which comparison operator checks for equality in both value and type?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q9" value="a"><span class="question__label">==</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q9" value="b"><span class="question__label">===</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q9" value="c"><span class="question__label">=</span></label>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section class="quiz__section" aria-labelledby="section-loops">
+                    <h2 class="quiz__section-title" id="section-loops">Loops</h2>
+                    <fieldset class="question" data-answer="a">
+                        <legend class="question__legend">10. Which loop is usually used when we know the number of repetitions?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q10" value="a"><span class="question__label">for</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q10" value="b"><span class="question__label">while</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q10" value="c"><span class="question__label">switch</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="a">
+                        <legend class="question__legend">11. What are the three parts of a for loop separated by semicolons?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q11" value="a"><span class="question__label">Initialization, condition, increment</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q11" value="b"><span class="question__label">Start, end, step</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q11" value="c"><span class="question__label">Variable, limit, change</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="b">
+                        <legend class="question__legend">12. Which loop has only a condition in its parentheses, with no initialization or increment?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q12" value="a"><span class="question__label">for loop</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q12" value="b"><span class="question__label">while loop</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q12" value="c"><span class="question__label">do-while loop</span></label>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section class="quiz__section" aria-labelledby="section-output">
+                    <h2 class="quiz__section-title" id="section-output">Display Output</h2>
+                    <fieldset class="question" data-answer="a">
+                        <legend class="question__legend">13. Which method is used to print messages to the browser console?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q13" value="a"><span class="question__label">console.log()</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q13" value="b"><span class="question__label">alert()</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q13" value="c"><span class="question__label">prompt()</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="a">
+                        <legend class="question__legend">14. What does alert() display to the user?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q14" value="a"><span class="question__label">A popup dialog box</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q14" value="b"><span class="question__label">Text in the console</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q14" value="c"><span class="question__label">Text on the webpage</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question" data-answer="c">
+                        <legend class="question__legend">15. Which of these can be used to display output in JavaScript?</legend>
+                        <div class="question__options">
+                            <label class="question__option"><input class="question__input" type="radio" name="q15" value="a"><span class="question__label">alert() only</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q15" value="b"><span class="question__label">console.log() only</span></label>
+                            <label class="question__option"><input class="question__input" type="radio" name="q15" value="c"><span class="question__label">alert(), console.log() and writing to the page</span></label>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <button class="btn btn--gradient btn--large quiz__submit" type="submit">Submit Quiz</button>
+            </form>
+
+            <div class="score" id="score" role="status" aria-live="polite"></div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worked Examples – JavaScript Training Hub</title>
+    <meta name="description" content="Four runnable beginner JavaScript examples: greeting, adding numbers, pass/fail and counting with a loop.">
+    <meta name="author" content="Ola Khaled">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Worked Examples – JavaScript Training Hub">
+    <meta property="og:description" content="Four runnable beginner JavaScript examples: greeting, adding numbers, pass/fail and counting with a loop.">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <script src="js/dom.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/copy-code.js" defer></script>
+    <script src="js/examples.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-rail" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="site-header__logo">
+            <img class="site-header__logo-img" src="assets/logo.webp" alt="JavaScript Training Hub" width="90" height="90">
+        </div>
+        <a class="back-link" href="index.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Home
+        </a>
+    </header>
+
+    <main class="page" id="main">
+        <div class="page__container examples">
+            <h1 class="page-title">Worked Examples</h1>
+            <p class="page-lead">Each Run button runs the code shown, but uses an on-page dialog in place of the browser's built-in <code>prompt()</code> and <code>alert()</code>.</p>
+
+            <section class="example" aria-labelledby="example-1-title">
+                <h2 class="example__title" id="example-1-title">Example 1: Read a name and display a greeting</h2>
+<pre class="code"><code>function greet() {
+    let name = prompt("What is your name?");
+    if (name === null || name.trim() === "") {
+        alert("Please enter a valid name.");
+    } else {
+        alert("Hello " + name.trim() + "!");
+    }
+}</code></pre>
+                <button class="btn btn--primary example__run" type="button" data-example="greet">Run Example 1</button>
+            </section>
+
+            <section class="example" aria-labelledby="example-2-title">
+                <h2 class="example__title" id="example-2-title">Example 2: Add two numbers (with inputs on the page)</h2>
+<pre class="code"><code>function addNumbers() {
+    let n1 = document.getElementById("num1").value;
+    let n2 = document.getElementById("num2").value;
+    if (n1 === "" || n2 === "") {
+        alert("Please enter valid numbers only.");
+        return;
+    }
+    let sum = Number(n1) + Number(n2);
+    document.getElementById("result").textContent = "Result = " + sum;
+}</code></pre>
+                <form id="add-form" novalidate>
+                    <div class="example__fields">
+                        <div class="example__field">
+                            <label class="example__label" for="num1">First number:</label>
+                            <input class="input" type="number" id="num1" name="num1" step="any">
+                        </div>
+                        <div class="example__field">
+                            <label class="example__label" for="num2">Second number:</label>
+                            <input class="input" type="number" id="num2" name="num2" step="any">
+                        </div>
+                    </div>
+                    <button class="btn btn--primary example__run" type="submit">Add</button>
+                </form>
+                <p class="example__result" id="result" role="status"></p>
+            </section>
+
+            <section class="example" aria-labelledby="example-3-title">
+                <h2 class="example__title" id="example-3-title">Example 3: Pass or Fail decision</h2>
+<pre class="code"><code>function passOrFail() {
+    let input = prompt("Enter your mark:");
+    let mark = Number(input);
+    if (input === null || input.trim() === "" || !Number.isFinite(mark)) {
+        alert("Please enter a valid number.");
+    } else if (mark &gt;= 50) {
+        alert("Pass");
+    } else {
+        alert("Fail");
+    }
+}</code></pre>
+                <button class="btn btn--primary example__run" type="button" data-example="passOrFail">Run Example 3</button>
+            </section>
+
+            <section class="example" aria-labelledby="example-4-title">
+                <h2 class="example__title" id="example-4-title">Example 4: Display the next 5 numbers after a user input</h2>
+<pre class="code"><code>function nextFive() {
+    let input = prompt("Enter a number:");
+    let start = Number(input);
+    if (input === null || input.trim() === "" || !Number.isFinite(start)) {
+        alert("Please enter a valid number.");
+        return;
+    }
+    let output = "";
+    for (let step = 1; step &lt;= 5; step++) {
+        output += (start + step) + " ";
+    }
+    alert("Next 5 numbers: " + output);
+}</code></pre>
+                <button class="btn btn--primary example__run" type="button" data-example="nextFive">Run Example 4</button>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

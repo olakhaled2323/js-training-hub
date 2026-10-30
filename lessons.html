@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons – JavaScript Training Hub</title>
+    <meta name="description" content="Five short JavaScript lessons: reading input, numeric operators, conditions, loops and displaying output.">
+    <meta name="author" content="Ola Khaled">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lessons – JavaScript Training Hub">
+    <meta property="og:description" content="Five short JavaScript lessons: reading input, numeric operators, conditions, loops and displaying output.">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <script src="js/dom.js" defer></script>
+    <script src="js/copy-code.js" defer></script>
+    <script src="js/lessons.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-rail" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="site-header__logo">
+            <img class="site-header__logo-img" src="assets/logo.webp" alt="JavaScript Training Hub" width="90" height="90">
+        </div>
+        <a class="back-link" href="index.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Home
+        </a>
+    </header>
+
+    <main class="page page--wide" id="main">
+        <div class="lessons">
+            <nav class="lessons__sidebar topic-nav" aria-labelledby="topics-title">
+                <p class="topic-nav__title" id="topics-title">Topics</p>
+                <ul class="topic-nav__list">
+                    <li><a class="topic-nav__link" href="#input">Input Data</a></li>
+                    <li><a class="topic-nav__link" href="#operators">Numeric Operators</a></li>
+                    <li><a class="topic-nav__link" href="#conditions">Conditions</a></li>
+                    <li><a class="topic-nav__link" href="#loops">Loops</a></li>
+                    <li><a class="topic-nav__link" href="#output">Display Output</a></li>
+                </ul>
+            </nav>
+
+            <div class="lessons__content">
+                <h1 class="page-title">JavaScript Lessons</h1>
+
+                <article class="lesson" id="input" aria-labelledby="input-title">
+                    <h2 class="lesson__title" id="input-title">How to Input Data</h2>
+                    <p class="lesson__text">We can read text from the user using the <code>prompt()</code> function.</p>
+<pre class="code"><code>&lt;script&gt;
+let name = prompt("Enter your name:");
+&lt;/script&gt;</code></pre>
+                </article>
+
+                <article class="lesson" id="operators" aria-labelledby="operators-title">
+                    <h2 class="lesson__title" id="operators-title">Basic Numeric Operators</h2>
+                    <p class="lesson__text">JavaScript supports +, -, *, / and % operators.</p>
+<pre class="code"><code>&lt;script&gt;
+let x = 10;
+let y = 3;
+let sum = x + y;
+let diff = x - y;
+let product = x * y;
+let quotient = x / y;
+let remainder = x % y;
+&lt;/script&gt;</code></pre>
+                </article>
+
+                <article class="lesson" id="conditions" aria-labelledby="conditions-title">
+                    <h2 class="lesson__title" id="conditions-title">Conditions</h2>
+                    <p class="lesson__text">Conditions allow a program to choose between different actions.</p>
+<pre class="code"><code>&lt;script&gt;
+let age = 20;
+if (age &gt;= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}
+&lt;/script&gt;</code></pre>
+                </article>
+
+                <article class="lesson" id="loops" aria-labelledby="loops-title">
+                    <h2 class="lesson__title" id="loops-title">Loops</h2>
+                    <p class="lesson__text">Loops repeat a block of code several times.</p>
+<pre class="code"><code>&lt;script&gt;
+for (let i = 1; i &lt;= 5; i++) {
+    console.log(i);
+}
+&lt;/script&gt;</code></pre>
+                </article>
+
+                <article class="lesson" id="output" aria-labelledby="output-title">
+                    <h2 class="lesson__title" id="output-title">How to Display Output</h2>
+                    <p class="lesson__text">You can display output with <code>alert()</code>, <code>console.log()</code>, or writing to the page.</p>
+<pre class="code"><code>&lt;script&gt;
+console.log("Hello from JavaScript");
+alert("Welcome!");
+&lt;/script&gt;</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
