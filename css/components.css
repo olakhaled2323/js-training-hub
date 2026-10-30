@@ -1,0 +1,302 @@
+/* =========================================================
+   Components: reusable pieces used on more than one page
+   (buttons, form inputs, code blocks, modal dialog).
+   ========================================================= */
+
+/* ---------- Buttons ---------- */
+.btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+/* Soft "ripple" that grows from the center on hover. */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.2);
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.6s,
+        height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn--primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-accent-dark);
+}
+
+.btn--gradient {
+    background: var(--gradient-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+}
+
+.btn--gradient:hover {
+    transform: translateY(-2px);
+    background: var(--gradient-accent-reverse);
+    box-shadow: 0 4px 12px rgb(var(--accent-rgb) / 0.4);
+}
+
+.btn--secondary {
+    background-color: var(--color-border);
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.btn--secondary:hover {
+    transform: translateY(-2px);
+    background-color: var(--color-border-strong);
+}
+
+.btn--outline {
+    padding: 10px 24px;
+    background: transparent;
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.btn--outline:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.btn--large {
+    padding: 16px 40px;
+    font-size: 18px;
+    box-shadow: 0 4px 15px rgb(var(--accent-rgb) / 0.3);
+}
+
+.btn--large:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgb(var(--accent-rgb) / 0.5);
+}
+
+/* ---------- Text inputs ---------- */
+.input {
+    width: 220px;
+    max-width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: 16px;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.input:focus {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.2);
+}
+
+/* ---------- Code blocks ---------- */
+/* .code-wrap is added by js/copy-code.js so the copy button stays put
+   while a long line scrolls horizontally inside the <pre>. */
+.code-wrap {
+    position: relative;
+    margin: 20px 0;
+    transition: transform var(--transition);
+}
+
+.code-wrap:hover {
+    transform: translateX(5px);
+}
+
+.code {
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 20px;
+    overflow-x: auto;
+    background-color: var(--color-surface-sunken);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+    transition: box-shadow var(--transition);
+}
+
+.code-wrap > .code {
+    margin: 0;
+}
+
+.code-wrap:hover > .code {
+    box-shadow: 0 8px 25px rgb(var(--accent-rgb) / 0.15);
+}
+
+.code-wrap__copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 10px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-accent);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.code-wrap__copy:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+/* ---------- Modal dialog (native <dialog>, see js/modal.js) ---------- */
+.modal {
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-bg) 100%);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 60px rgb(var(--accent-rgb) / 0.3);
+    color: var(--color-text);
+}
+
+.modal[open] {
+    animation: modal-in 0.3s ease;
+}
+
+.modal::backdrop {
+    background-color: rgb(0 0 0 / 0.85);
+    backdrop-filter: blur(5px);
+    animation: backdrop-in 0.3s ease;
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes backdrop-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+}
+
+.modal__title {
+    color: var(--color-on-accent);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-on-accent);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.modal__close:hover {
+    background-color: rgb(0 0 0 / 0.1);
+}
+
+.modal__body {
+    padding: 30px 24px;
+}
+
+.modal__message {
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.modal__input {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: var(--color-surface-sunken);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: 16px;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.modal__input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.2);
+}
+
+.modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 24px;
+    background-color: var(--color-bg);
+}
+
+@media (max-width: 768px) {
+    .modal {
+        width: 95%;
+        max-width: none;
+    }
+
+    .modal__title {
+        font-size: 18px;
+    }
+}
